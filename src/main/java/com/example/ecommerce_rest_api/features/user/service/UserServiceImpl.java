@@ -44,7 +44,9 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDTO getUserById(Long userId) {
+    public UserDTO
+
+    getUserById(Long userId) {
 
         User user = userRepository.findById(userId).orElseThrow(
                 () -> new ResourceNotFoundException("User" , "id" , userId)
@@ -122,7 +124,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<AddressDTO> getAddressByUserId(Long userId) {
-        User user = userRepository.findById(userId)
+        userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         List<Address> addresses = addressRepository.findByUserId(userId);
@@ -132,7 +134,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public AddressDTO updateAddress(Long userId,Long addressId, AddressDTO addressDTO) {
-        User user = userRepository.findById(userId)
+        userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User","id",userId));
 
         Address address = addressRepository.findById(addressId)
